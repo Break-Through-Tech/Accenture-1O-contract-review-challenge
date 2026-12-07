@@ -140,3 +140,6 @@ pip-selfcheck.json
 
 # Environment Secrets
 .env
+# Local trained Legal-BERT model artifacts
+notebooks/october_task4_outputs/full_weighted/final_weighted_Legal-BERT_seed42/
+notebooks/october_task4_outputs/full_weighted/run_weighted_Legal-BERT_seed42/
