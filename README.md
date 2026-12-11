@@ -6,7 +6,7 @@
 
 | Name | GitHub Handle | Contribution |
 |---|---|---|
-| Amie Binan | @Flippyfun02 | Data loading and normalization, category evidence, baseline modeling, training harness, LoRA runs |
+| Amie Binan | @Flippyfun02 | Data loading and normalization, category evidence, baseline modeling, training harness, model runs |
 | Aishat Kolawole | @AishatK21 | EDA, reproducibility verification, review bundles, chunk validation, comparison pre-registration |
 | Maya Mukabe | @MayaMukabe | Category selection, chunking comparison, encoder/tokenizer pre-registration, evaluation and model selection |
 | Quinn Hinde-Schuster | @quinnhs | Train/validation split, independent category review, keyword baseline, evaluation, verification and reporting |
@@ -21,8 +21,8 @@
 - Established a fixed **80/20 train-validation split** using `context_group_id`, multilabel stratification, and a reproducible seed.
 - Narrowed the original **41 CUAD categories to 10 priority categories** for the initial modeling scope.
 - Compared multiple long-document chunking strategies and selected **paragraph-based chunking**, which achieved approximately **97.14% span coverage** with a **2.86% boundary-split rate**.
-- Developed and evaluated keyword, TF-IDF, and logistic-regression baseline approaches.
-- Began transformer-model development using **Hugging Face**, encoder/tokenizer comparison, LoRA planning, class-imbalance handling, and pre-registered model-selection rules.
+- Developed and evaluated keyword and logistic-regression baseline approaches.
+- Began transformer-model development using **Hugging Face**, encoder/tokenizer comparison, class-imbalance handling, and pre-registered model-selection rules.
 - Designed the project around reproducibility, validation, independent review, error analysis, and clear separation between validation and official-test results.
 
 ---
@@ -40,7 +40,6 @@ The project uses Python libraries including:
 - Hugging Face Transformers for tokenizers and transformer encoders
 - Sentence Transformers for embedding-based baseline modeling
 - PyTorch for transformer training
-- PEFT/LoRA for parameter-efficient fine-tuning
 
 Shared data and artifacts are loaded either directly from the repository or from frozen project outputs to keep results consistent across team members.
 
@@ -159,8 +158,7 @@ The project follows a staged modeling approach, beginning with simpler baselines
 The team has developed multiple baseline approaches, including:
 
 - Keyword-based classification rules
-- TF-IDF-based classification
-- Logistic-regression classification using transformer embeddings
+- Logistic-regression classification using text embeddings
 
 Baseline development includes:
 
@@ -199,8 +197,6 @@ Candidate encoders being explored include:
 - Legal-BERT
 
 Legal-BERT is currently being investigated as a leading candidate because of its legal-domain pretraining and more efficient tokenization of the contract chunks.
-
-The transformer training plan includes **LoRA (Low-Rank Adaptation)** to reduce memory and compute requirements while adapting the pretrained model to the contract-classification task.
 
 Class imbalance is also being addressed through training-only support analysis and positive-class weighting.
 
